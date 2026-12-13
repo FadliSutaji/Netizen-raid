@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import Arena from '../components/Arena';
 import {stages} from '../game/stages.js';
 import {Simulator,MILESTONES} from './session.js';
-import {GiftMappingEditor,SupporterSpotlight,SupporterHall} from './SupporterControls.jsx';
+import {GiftCatalog,GiftMappingEditor,SupporterSpotlight,SupporterHall} from './SupporterControls.jsx';
 import Fx,{skillFx} from './Fx.jsx';
 import {balanceFor} from './balance.js';
 import {createGameAudio} from '../audio/game-audio.js';
@@ -176,6 +176,7 @@ export default function SimulatorApp(){
       setStatus('Streak ×5 · '+result.status+' · replay: '+replay.status);refresh();
     }}>Uji streak Perisai ×5</button>
    </section>
+   <GiftCatalog rows={giftRows} brb={sim.brb} preview={previewFixture}/>
    <GiftMappingEditor rows={giftRows} brb={sim.brb} previewFixture={previewFixture} applyFixture={applyFixture}
      editMapping={(id,patch)=>{setStatus(sim.setGiftMapping(id,patch)?'Mapping simulasi diperbarui.':'Mapping simulasi ditolak.');refresh();}}
      saveEvidence={(id,row)=>{setStatus(sim.saveGiftCatalogMetadata(id,row)?'Catatan metadata disimpan untuk sesi ini.':'Isi ID angka, koin valid, dan sumber, atau kosongkan ketiganya.');refresh();}}/>

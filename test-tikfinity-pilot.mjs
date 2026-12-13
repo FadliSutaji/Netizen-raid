@@ -132,3 +132,17 @@ test('manual handle with @ matches transport registration and stale like cannot 
  assert.equal(raid.people.has('viewer'),false);
  assert.equal(raid.totalLikes,100);
 });
+
+test('configured host cannot join through any adapter event or verified recovery, but likes remain counted',()=>{
+ const {raid,api,connect}=setup(), socket=connect();
+ api.configureHost(' @HOST_TEST ');
+ for(const event of ['member','like','chat','follow','share','gift']){
+  socket.send(event,{uniqueId:'Host_Test',msgId:event,likeCount:7,comment:'JOIN'});
+ }
+ assert.equal(raid.people.has('host_test'),false);
+ assert.equal(raid.energy,7);
+ assert.equal(api.recover('@host_test',true,'chat'),'ignored');
+ api.configureHost('');
+ socket.send('chat',{uniqueId:'host_test',msgId:'fresh',comment:'JOIN'});
+ assert.equal(raid.people.has('host_test'),true);
+});

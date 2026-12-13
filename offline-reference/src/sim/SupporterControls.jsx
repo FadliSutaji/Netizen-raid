@@ -58,3 +58,29 @@ export function SupporterHall({supporters}){
   {supporters.length?<ol>{supporters.map(row=><li key={row.id}><b>{row.id}</b><span>{row.gifts} fixture · {row.deployments} deployment</span></li>)}</ol>:<p>Belum ada supporter pada sesi ini.</p>}
  </section>;
 }
+const catalog = {
+ PRIORITAS:['🌹','Priority','Antre prioritas untuk satu deployment'],
+ JURUS:['⚡','Attack','Serang boss dengan petir'],
+ KRISTAL:['❄','Attack','Damage dan jeda boss sesuai profil simulasi'],
+ METEOR:['☄','Attack','Hantaman meteor ke boss'],
+ PERISAI:['🛡','Survival','Tahan damage dengan perisai'],
+ BANGKIT:['☕','Survival','Bangkitkan petarung yang tumbang'],
+ NYAWA:['💗','Survival','Tambah satu nyawa'],
+};
+export function GiftCatalog({rows,brb,preview}){
+ const [category,setCategory]=useState('Priority');
+ return <section className="sim-section" aria-labelledby="gift-catalog">
+  <h2 id="gift-catalog">Gift Catalog</h2>
+  <p className="sim-caption">Simulasi offline · Ikon ilustrasi · Harga kandidat, belum terverifikasi untuk akun TikTok.</p>
+  <div className="sim-buttons" aria-label="Kategori gift">
+   {['Priority','Attack','Survival'].map(name=><button key={name} type="button" aria-pressed={name===category} onClick={()=>setCategory(name)}>{name}</button>)}
+  </div>
+  <ul>{rows.filter(row=>catalog[row.skill]?.[1]===category).map(row=>{
+   const [icon,,benefit]=catalog[row.skill];
+   return <li key={row.id}><span aria-hidden="true">{icon} </span><strong>{row.name}</strong> · {row.coins} koin kandidat · {skillNames[row.skill]}<br/>
+    <small>{benefit}{row.enabled?'':' · Alternatif nonaktif'}</small>{' '}
+    <button type="button" disabled={brb} onClick={()=>preview(row)}>Preview</button>
+   </li>;
+  })}</ul>
+ </section>;
+}

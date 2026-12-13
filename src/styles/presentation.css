@@ -168,3 +168,13 @@ body.broadcast #stage .broadcast-safe-hud .deployment-notice span {max-width:100
 @keyframes nr-hud-notice {from{opacity:0;translate:0 -3px}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce) {#stage .deployment-notice {animation:none!important}}
 
+
+/* Pilot 2: pull the meter away from fighters around 60–69% of frame height. */
+.broadcast-npc,.broadcast-gift-note {display:none}
+body.broadcast #stage .broadcast-safe-hud {grid-template-rows:repeat(5,auto);align-content:start}
+body.broadcast #stage .broadcast-safe-hud footer {align-self:start;padding:4px 7px;background:#24251de8}
+body.broadcast #stage .broadcast-safe-hud footer progress {height:4px;margin:2px 0}
+body.broadcast #stage .broadcast-safe-hud footer small {display:inline;font-size:clamp(9px,1.8cqw,15px)}
+body.broadcast #stage .broadcast-safe-hud footer .broadcast-cta {display:block}
+body.broadcast #stage .broadcast-safe-hud footer .broadcast-gift-note {display:block;color:#d0c7b2}
+body.broadcast #stage .broadcast-npc {display:inline;font-weight:normal;font-size:.78em}

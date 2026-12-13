@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 
 import {stages} from '../game/stages';
 
-export default function HostPanel({syntheticLocked,audioControls,raid,paused,pause,setBroadcast,connect,connected,status,diagnostics,recover,account,setAccount,comment,setComment,act,sendChat,reply,demo}){
+export default function HostPanel({syntheticLocked,audioControls,raid,paused,pause,setBroadcast,connect,connected,status,diagnostics,recover,configureHost,excludedHost,account,setAccount,comment,setComment,act,sendChat,reply,demo}){
  const [recoveryUser,setRecoveryUser]=useState(''),[recoveryType,setRecoveryType]=useState(''),[verified,setVerified]=useState(false),[recoveryResult,setRecoveryResult]=useState('');
  return <aside className="host-panel" aria-label="Meja pemandu">
  <div className="host-heading"><h1>Meja pemandu</h1><p><strong>{raid.slots.filter(Boolean).length}/30</strong> petarung · {raid.people.size} akun</p></div>
@@ -11,6 +11,10 @@ export default function HostPanel({syntheticLocked,audioControls,raid,paused,pau
  <p>Event: {Object.entries(diagnostics.counts).map(([type,n])=>`${type}: ${n}`).join(' · ')}</p>
  <p>Masuk: {diagnostics.accepted} · Sudah terdaftar: {diagnostics.duplicate} · Ditolak: {diagnostics.rejected} · Identitas kosong: {diagnostics.missingIdentity} · Diabaikan: {diagnostics.ignored} · Paket tak valid: {diagnostics.malformed}</p>
  <p>Riwayat terakhir: {diagnostics.history.map(item=>`${item.type}: ${item.outcome}`).join(' · ')||'Belum ada event'}</p>
+ <form onSubmit={e=>{e.preventDefault();configureHost(new FormData(e.currentTarget).get('host'));}}>
+  <label>Akun host dikecualikan<input name="host" defaultValue={excludedHost} maxLength={128} placeholder="@username host"/></label>
+  <button>Simpan pengecualian</button>
+ </form>
  <form onSubmit={e=>{e.preventDefault();setRecoveryResult(recover(recoveryUser,verified,recoveryType));setVerified(false);}}>
  <label>Akun yang terlihat di LIVE<input value={recoveryUser} maxLength={128} onChange={e=>{setRecoveryUser(e.target.value);setVerified(false);}}/></label>
  <label>Event yang terlihat di LIVE<select value={recoveryType} onChange={e=>{setRecoveryType(e.target.value);setVerified(false);}}>

@@ -21,11 +21,22 @@ export function useTikFinity(raid,onStats=()=>{}){
   if(d.history.length>50)d.history.shift();
   setDiagnostics({ ...d, counts:{...d.counts},history:[...d.history] });
  }
+ const excludedHost=useRef(null);
+ if(excludedHost.current===null){
+  try{excludedHost.current=handle(localStorage.getItem('netizen.excludedHost'));}
+  catch{excludedHost.current='';}
+ }
+ function configureHost(value){
+  excludedHost.current=handle(value);
+  try{localStorage.setItem('netizen.excludedHost',excludedHost.current);}catch{}
+  setStatus(excludedHost.current?'Pengecualian host disimpan. Berlaku untuk registrasi berikutnya.':'Pengecualian host dikosongkan.');
+ }
  function remember(set,key,limit){set.add(key);if(set.size>limit)set.delete(set.values().next().value);}
  // Both verified recovery and transport use the same registration and identity dedup path.
  function register(user){
   const normalized=handle(user);
   if(!normalized||normalized.length>128||!/^[-.\p{L}\p{N}_]+$/u.test(normalized))return 'rejected';
+  if(normalized===excludedHost.current)return 'ignored';
   const existing=raid.people.get(normalized);
   if(existing&&(raid.slots.includes(existing)||raid.queued.has(normalized))){existing.lastActive=raid.time;return 'duplicate';}
   const result=raid.chat(normalized,'JOIN');
@@ -91,6 +102,6 @@ export function useTikFinity(raid,onStats=()=>{}){
    setStatus(outcome==='accepted'?'Penonton masuk arena atau antrean':outcome==='duplicate'?'Penonton sudah terdaftar':'Event tanpa identitas atau antrean penuh');
   };
  }
- return {connect,connected,status,diagnostics,recover,fixtureLocked:()=>!!socket.current};
+ return {connect,connected,status,diagnostics,recover,configureHost,excludedHost:excludedHost.current,fixtureLocked:()=>!!socket.current};
 }
 

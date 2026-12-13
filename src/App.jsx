@@ -26,7 +26,7 @@ function Pilot({reset}){
  const [reply,setReply]=useState('Kirim JOIN untuk masuk arena.');
  const batch=useRef(0),pauseRef=useRef(false);
  const dirty=useRef(false);
- const {status,connected,connect,fixtureLocked,diagnostics,recover}=useTikFinity(raid,()=>{dirty.current=true;});
+ const {status,connected,connect,fixtureLocked,diagnostics,recover,configureHost,excludedHost}=useTikFinity(raid,()=>{dirty.current=true;});
  useEffect(()=>{
  let id,last=performance.now(),debt=0,paint=last;
  audio.observe(audioSnapshot(raid,false));
@@ -61,7 +61,7 @@ function Pilot({reset}){
  function sendChat(message){if(fixtureLocked())return;setReply(paused?'Lanjutkan simulasi dulu':raid.chat(account,message));}
  function demo(n){if(!paused&&!fixtureLocked())for(let i=0;i<n;i++)raid.event('bot'+(++batch.current),'JOIN');}
  useEffect(()=>{document.body.classList.toggle('broadcast',broadcast);},[broadcast]);
- return <main><Arena {...{raid,broadcast,setBroadcast,setAccount}}/><HostPanel syntheticLocked={fixtureLocked()} audioControls={<><button onClick={async()=>{try{setSound(await audio.toggle());}catch{setReply("Audio belum diizinkan.");}}}>{sound?"Mute audio":"Nyalakan audio"}</button><button onClick={reset}>Reset sesi</button><p>Total suka sesi { (raid.totalLikes??0).toLocaleString("id-ID") }</p></>} {...{raid,paused,setBroadcast,connect,connected,status,diagnostics,recover,account,setAccount,comment,setComment,act,sendChat,reply,demo}} pause={()=>{clockReset.current=performance.now();pauseRef.current=!paused;setPaused(!paused);}}/></main>;
+ return <main><Arena {...{raid,broadcast,setBroadcast,setAccount}}/><HostPanel syntheticLocked={fixtureLocked()} audioControls={<><button onClick={async()=>{try{setSound(await audio.toggle());}catch{setReply("Audio belum diizinkan.");}}}>{sound?"Mute audio":"Nyalakan audio"}</button><button onClick={reset}>Reset sesi</button><p>Total suka sesi { (raid.totalLikes??0).toLocaleString("id-ID") }</p></>} {...{raid,paused,setBroadcast,connect,connected,status,diagnostics,recover,configureHost,excludedHost,account,setAccount,comment,setComment,act,sendChat,reply,demo}} pause={()=>{clockReset.current=performance.now();pauseRef.current=!paused;setPaused(!paused);}}/></main>;
 }
 
 
