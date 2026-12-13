@@ -1,0 +1,48 @@
+
+/* Presentation only: world and overlay have independent bounds. */
+body.broadcast main {display:grid;place-items:center;background:#101512}
+body.broadcast #stage[data-portrait] {
+ width:min(100vw,56.25svh); height:min(100svh,177.7778vw); aspect-ratio:9/16;
+ border-radius:0; background-size:cover; background-position:center;
+ --boss-size:40cqw; --fighter-size:10cqw; --field-top:30%; --field-bottom:7%;
+}
+body.broadcast #stage[data-portrait]::after {
+ content:""; position:absolute; inset:0; pointer-events:none;z-index:2;
+ background:linear-gradient(180deg,#0c151a55,transparent 32%,transparent 86%,#0c151a44);
+}
+body.broadcast #stage[data-portrait] #field {inset:var(--field-top) 5% var(--field-bottom);z-index:3}
+body.broadcast #stage[data-portrait][data-crowd="dense"] {--fighter-size:8.6cqw;--field-top:32%;--field-bottom:6%}
+body.broadcast #stage[data-portrait][data-crowd="sparse"] {--fighter-size:11cqw}
+body.broadcast #stage[data-portrait][data-beat="ultimate"] #boss .sprite {filter:brightness(1.18)}
+body.broadcast #stage[data-portrait] #boss .sprite {width:var(--boss-size);height:var(--boss-size)}
+body.broadcast #stage[data-portrait] .fighter .sprite {width:var(--fighter-size);height:var(--fighter-size)}
+body.broadcast #stage[data-portrait] .fighter .tag {font-size:clamp(9px,1.75cqw,23px)}
+body.broadcast #stage[data-portrait] .broadcast-safe-hud {gap:clamp(2px,.45cqw,6px)}
+body.broadcast #stage[data-portrait] .broadcast-safe-hud > :is(.live-masthead,.bossbar,.safe-queue,footer) {
+ padding:clamp(2px,.55cqw,7px) clamp(5px,1.25cqw,14px);
+}
+body.broadcast #stage[data-portrait] .broadcast-safe-hud .live-masthead b {font-size:clamp(14px,3.35cqw,34px)}
+body.broadcast #stage[data-portrait] .broadcast-safe-hud .boss-line b {font-size:clamp(13px,3.1cqw,32px)}
+body.broadcast #stage[data-portrait] .safe-queue-top strong {white-space:nowrap}
+body.broadcast #stage[data-portrait] footer .broadcast-cta {font-size:clamp(9px,1.9cqw,20px)}
+body.broadcast #stage[data-portrait] #raid-call {top:auto;bottom:4%;font-size:clamp(12px,2.4cqw,26px)}
+
+/* Final C: compact upper strip and an independent lower meter. */
+body.broadcast #stage[data-portrait] .broadcast-safe-hud {
+ inset:var(--hud-top) 23% 0 5%;
+ grid-template-rows:repeat(5,max-content);align-content:start;gap:2px;
+}
+body.broadcast #stage[data-portrait] .broadcast-safe-hud .boss-warning {
+ grid-row:3;padding:3px 7px;color:#ffe0a3;background:#1d1716ed;
+ border-left:3px solid #ed9a51;font-weight:700;font-size:clamp(11px,2cqw,23px);
+}
+body.broadcast #stage[data-portrait] .broadcast-safe-hud .safe-queue {grid-row:4}
+body.broadcast #stage[data-portrait] .broadcast-safe-hud .deployment-notice {grid-row:5}
+body.broadcast #stage[data-portrait] .broadcast-safe-hud footer {
+ position:absolute;inset:auto 0 var(--hud-bottom) 0;
+ padding:5px 8px;border-radius:3px;
+}
+body.broadcast #stage[data-portrait] .pilot-milestone {inset:var(--hud-top) 23% auto 5%;height:0}
+body.broadcast #stage[data-portrait] .pilot-milestone p {inset:4.7em 0 auto auto;margin:0;padding:3px 7px;font-size:clamp(10px,1.8cqw,19px)}
+body.broadcast #stage[data-portrait] .pilot-milestone i {display:none}
+body.broadcast #stage[data-portrait] .fighter .tag {font-size:clamp(10px,1.9cqw,23px)}

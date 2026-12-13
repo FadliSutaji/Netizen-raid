@@ -75,7 +75,7 @@ export function GiftCatalog({rows,brb,preview}){
   <div className="sim-buttons" aria-label="Kategori gift">
    {['Priority','Attack','Survival'].map(name=><button key={name} type="button" aria-pressed={name===category} onClick={()=>setCategory(name)}>{name}</button>)}
   </div>
-  <ul>{rows.filter(row=>catalog[row.skill]?.[1]===category).map(row=>{
+  <ul className="gift-carousel" tabIndex={0} aria-label="Geser kartu gift">{rows.filter(row=>catalog[row.skill]?.[1]===category).map(row=>{
    const [icon,,benefit]=catalog[row.skill];
    return <li key={row.id}><span aria-hidden="true">{icon} </span><strong>{row.name}</strong> · {row.coins} koin kandidat · {skillNames[row.skill]}<br/>
     <small>{benefit}{row.enabled?'':' · Alternatif nonaktif'}</small>{' '}

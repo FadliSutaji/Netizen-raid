@@ -21,7 +21,7 @@ function Pilot({reset}){
  const [sound,setSound]=useState(false);
  const [raid]=useState(()=>new Raid());
  const [,refresh]=useState(0);
- const [paused,setPaused]=useState(false),[broadcast,setBroadcast]=useState(false);
+ const [paused,setPaused]=useState(false),[broadcast,setBroadcast]=useState(()=>['arena','cinema','hybrid'].includes(new URLSearchParams(location.search).get('portrait')));
  const [account,setAccount]=useState('fadli'),[comment,setComment]=useState('JOIN');
  const [reply,setReply]=useState('Kirim JOIN untuk masuk arena.');
  const batch=useRef(0),pauseRef=useRef(false);

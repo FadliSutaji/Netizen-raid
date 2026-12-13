@@ -8,6 +8,10 @@ import BattleEffects from './BattleEffects';
 import EventHighlights from './EventHighlights';
 import {bossAtlas,bossClips,fighters} from '../assets/sprites';
 
+const portrait='hybrid';
+const params=typeof location==='undefined'?new URLSearchParams():new URLSearchParams(location.search);
+const offset=(name,fallback,max)=>params.has(name)
+ ? Math.min(max,Math.max(0,Number(params.get(name))||0)) : fallback;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 export default function Arena({raid,broadcast,setBroadcast,setAccount}){
  const {time:t,slots,windup,lastStrike,stage}=raid;
@@ -33,6 +37,13 @@ export default function Arena({raid,broadcast,setBroadcast,setAccount}){
  },[raid.queueRevision,viewers.map(p=>p.id).join('|')]);
  React.useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(null),Math.max(0,notice.until-performance.now()));return()=>clearTimeout(timer)},[notice]);
  const milestone=latestMilestone(raid.totalLikes??0);
+ const [milestoneVisible,setMilestoneVisible]=React.useState(false);
+ React.useEffect(()=>{
+  if(!milestone)return;
+  setMilestoneVisible(true);
+  const expires=setTimeout(()=>setMilestoneVisible(false),4000);
+  return ()=>clearTimeout(expires);
+ },[milestone?.n]);
  const animatedBoss=raid.eclipse||!!art;
  const recent=lastStrike&&t-lastStrike.at<.7;
  function angle(i){return (i<10?i/10:(i-10)/20)*Math.PI*2;}
@@ -58,11 +69,14 @@ export default function Arena({raid,broadcast,setBroadcast,setAccount}){
  const tile=bossClips.slice(0,clip).flat().length+clamp(Math.floor((frame-sequence[0])/3),0,sequence.length-1);
  const incoming=fighting&&windup&&raid.swing-t<=.65;
  const call=raid.breakUntil?(raid.hp?'Waktu habis':raid.bossName+' tumbang'):incoming?(windup?.area?'Minggir! Hantaman arena':raid.bossName+' bersiap menyerang'):fighting?(raid.hp<raid.max*.25?raid.bossName+' mengamuk':''):'Ketik JOIN atau beri komentar untuk ikut';
- return <section id="stage" data-stage={stage.id} className={raid.eclipse?"gerhana":undefined} style={backgrounds[stage.id]} onDoubleClick={()=>setBroadcast(!broadcast)}>
+ return <section id="stage" data-stage={stage.id} data-portrait={broadcast?portrait:undefined}
+ data-crowd={viewers.length>=20?'dense':viewers.length<=5?'sparse':'medium'}
+ data-beat={raid.breakUntil?(raid.hp?'defeat':'victory'):incoming&&windup.area?'ultimate':raid.hp<raid.max*.25?'rage':'battle'} className={raid.eclipse?"gerhana":undefined} style={{...backgrounds[stage.id],'--hud-top':offset('top',8,18)+'%','--hud-bottom':offset('bottom',6,38)+'%'}} onDoubleClick={()=>setBroadcast(!broadcast)}>
  <div className="broadcast-safe-hud">
  <header className="live-masthead"><b>NETIZEN<span> RAID</span></b><span className="live-clock">R{raid.round} <strong>{Math.max(0,Math.ceil(raid.until-t))} dtk</strong></span></header>
  <div className="bossbar" data-safe-ui="boss"><small className="stage-name">{stage.name}</small><div className="boss-line"><b>{raid.bossName}</b><strong>{Math.ceil(100*raid.hp/raid.max)}%</strong></div><progress aria-label="HP bos" value={raid.hp/raid.max}/></div>
 
+ {broadcast&&call&&<div className="boss-warning" role="status">{call}</div>}
  <div className="safe-queue" data-safe-ui="queue" aria-label="Pemain dan antrean">
   <div className="safe-queue-top"><strong>{viewers.length}/30<span className="broadcast-npc"> pemain · {slots.filter(p=>p?.npc).length} NPC</span></strong><span>{waiting.length?'NEXT FIGHTERS':'SLOT TERSEDIA'}</span></div>
   {preview.length>0&&<ol>{preview.map((p,i)=><li key={p.id}><span className="queue-place">{i+1}</span><span className="queue-avatar" aria-hidden="true"><span className="queue-initial">{p.id.slice(0,1).toUpperCase()}</span>{p.photo&&<img key={p.photo} src={p.photo} alt="" decoding="async" draggable={false} onError={e=>{e.currentTarget.style.display='none'}}/>}</span><span className="queue-name" title={p.id}>{p.id}</span></li>)}</ol>}
@@ -73,7 +87,7 @@ export default function Arena({raid,broadcast,setBroadcast,setAccount}){
  </div>
  <ArenaAtmosphere stage={stage.id}/>
  <div id="field">
- {incoming&&windup.area&&<div className="slam-warning" style={{left:bx+'%',top:by+'%'}}/>}<div id="raid-call">{call}</div>
+ {incoming&&windup.area&&<div className="slam-warning" style={{left:bx+'%',top:by+'%'}}/>}{!broadcast&&<div id="raid-call">{call}</div>}
  <div id="boss" className="animated" style={{left:bx+'%',top:by+'%',zIndex:Math.round(by+8)}}><Sprite image={art?.boss??(raid.eclipse?umbra:bossAtlas)} col={animatedBoss?clamp(Math.round((frame-sequence[0])/(sequence.at(-1)-sequence[0])*7),0,7):tile%8} row={animatedBoss?clip:Math.floor(tile/8)} rows={animatedBoss?4:7}/></div>
  {slots.map((p,i)=>{
  if(!p)return null;
@@ -98,7 +112,7 @@ export default function Arena({raid,broadcast,setBroadcast,setAccount}){
  })}
  <BattleEffects effects={raid.effects} time={t} bossX={bx} bossY={by} fighterPosition={fighterPosition}/>
  <EventHighlights effects={raid.effects} time={t}/>
- {milestone&&<div key={milestone.n} className="pilot-milestone" data-look={milestone.visual} style={{'--glow':milestone.color}}><i/><p><b>{milestone.label}</b><span>{milestone.n.toLocaleString('id-ID')} suka sesi</span></p></div>}
+ {milestone&&(!broadcast||milestoneVisible)&&<div key={milestone.n} className="pilot-milestone" data-look={milestone.visual} style={{'--glow':milestone.color}}><i/><p><b>{milestone.label}</b><span>{milestone.n.toLocaleString('id-ID')} suka sesi</span></p></div>}
  </div>
  </section>;
 }

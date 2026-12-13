@@ -95,3 +95,6 @@ main.sim-shell{display:grid;grid-template-columns:minmax(280px,410px) minmax(330
 @keyframes supporter-ring{from{opacity:.72;transform:scale(.48,.55)}to{opacity:0;transform:scale(1.35,1)}}
 @media(max-width:550px){.supporter-config{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.supporter-spotlight p{animation:none}.supporter-spotlight i{animation:none;opacity:.25}}
+
+.gift-carousel {display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;list-style:none;padding:3px 0 8px}
+.gift-carousel li {flex:0 0 min(74%,15rem);scroll-snap-align:start;border:1px solid #948477;border-radius:6px;padding:8px}

@@ -1,0 +1,2 @@
+# Arsitektur
+React merender arena dan dashboard. src/game menyimpan engine dan aturan antrean. Hook TikFinity menangani event, deduplikasi dan pemulihan manual. src/audio berisi mesin audio C Hybrid; src/assets dan komponen arena memuat sprite, stage dan VFX. esbuild menghasilkan HTML mandiri. offline-reference memakai entry point simulator sendiri, dengan fixture supporter lokal dan tanpa socket LIVE.

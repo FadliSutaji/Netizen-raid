@@ -1,0 +1,2 @@
+# Lisensi dan provenance
+Source, atlas sprite, stage, audio dan efek diambil dari artefak proyek lokal. Tidak ditemukan berkas lisensi aset terpisah pada pemeriksaan paket kandidat. Penggunaan React dan esbuild tercatat di lockfile; paket dependensi tidak dimasukkan. Kepemilikan atau izin redistribusi setiap aset individual belum terverifikasi. Tidak ada pemberian lisensi publik atas aset dari arsip ini.

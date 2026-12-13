@@ -1,0 +1,4 @@
+# Evaluasi pilot dan pengembangan
+Pilot 1 membuktikan capture Studio, koneksi TikFinity dan likes, tetapi penonton yang mengetik JOIN tidak terlihat masuk. Penyebab payload asli belum dikonfirmasi. Saat sepi arena terlihat kosong dan overlay TikTok menutup HUD. Auto Join berbasis identitas, NPC dinamis dan diagnostik mengurangi hambatan tersebut.
+Pilot 2 menunjukkan arena lebih hidup, likes masuk, pemain terdaftar dan dashboard aman. HUD fullscreen masih menumpuk, meter menutup arena, akun host dapat ikut masuk dan deteksi penonton pasif belum terbukti. Iterasi berikutnya memisahkan komposisi HUD, menambah filter host dan mempertahankan katalog di simulator.
+Pelajaran: nilai keterbacaan dari capture dan overlay nyata, ukur presentasi terpisah dari rAF, serta validasi event berdasarkan payload sebenarnya. Feedback terakhir menunjukkan visual dan potensi engagement masih belum memenuhi target. Proyek dijeda sebagai prototipe.
