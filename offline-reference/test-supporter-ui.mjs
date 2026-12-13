@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createRequire} from 'node:module';
+import {existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {build} from 'esbuild';
+import {Simulator} from './src/sim/session.js';
+
+test('supporter offline view labels SIM routing and keeps catalog evidence non-executable',async()=>{
+ const path=fileURLToPath(new URL('./src/sim/SupporterControls.jsx',import.meta.url));
+ assert.ok(existsSync(path),'Interactive needs a real supporter editor component');
+ const {outputFiles}=await build({entryPoints:[path],platform:'node',bundle:true,external:['react'],format:'cjs',write:false});
+ const compiled={exports:{}};
+ new Function('module','exports','require',outputFiles[0].text)(compiled,compiled.exports,createRequire(import.meta.url));
+ const {GiftMappingEditor,SupporterSpotlight,SupporterHall}=compiled.exports;
+ const sim=new Simulator(()=>.5);sim.join(32);
+ assert.ok(sim.simulateGift('SIM_ROSE','qa32').ok);
+ sim.raid.slots[0]=null;sim.raid.fill();
+ const lines=renderToStaticMarkup(React.createElement(GiftMappingEditor,{rows:sim.mappingRows(),brb:false}));
+ assert.match(lines,/Gift Mapping Editor/);
+ assert.match(lines,/SIM_ROSE/);
+ assert.match(lines,/Spinning Soccer/);
+ assert.match(lines,/Overreact/);
+ assert.match(lines,/metadata saja/i);
+ assert.match(lines,/Fallback manual/);
+ const effect=sim.raid.effects.find(e=>e.kind==='supporterDeploy');
+ const spotlight=renderToStaticMarkup(React.createElement(SupporterSpotlight,{event:effect}));
+ assert.match(spotlight,/Hero Entrance/);
+ assert.match(spotlight,/Hero Spotlight/);
+ assert.match(spotlight,/qa32/);
+ assert.match(spotlight,/supporter-spotlight/);
+ const hall=renderToStaticMarkup(React.createElement(SupporterHall,{supporters:sim.raid.supporterHall}));
+ assert.match(hall,/Supporter Hall of Fame/);
+ assert.match(hall,/qa32/);
+});

@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+*chrome-profile*/
+*ChromeProfile*/
+*viewer-data*/
+*raw-payload*/
